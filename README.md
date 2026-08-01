@@ -38,6 +38,13 @@ e em seguida desconectam.
 conan install . --output-folder=build --build=missing
 cmake -B build -DCMAKE_TOOLCHAIN_FILE=build/build/Release/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
 cmake --build build
+
+ou ...
+
+cmake --preset default -DCMAKE_TOOLCHAIN_FILE=build/build/Release/generators/conan_toolchain.cmake -DCMAKE_BUILD_TYPE=Release
+cmake --build build --target run-password
+cmake --build build --target run-sshconfig
+
 ```
 
 ## Executar
