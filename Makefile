@@ -6,14 +6,20 @@ init: ## 📦 Instala dependências com o Conan
 
 configure: ## ⚙️  Configura o CMake com o preset gerado pelo Conan
 	PKG_CONFIG_PATH="/usr/lib/x86_64-linux-gnu/pkgconfig" \
-		cmake --preset conan-release  # <--- Mude aqui!
+		cmake --preset conan-release
 
-build: ## 🛠️  Compila o projeto na pasta build
+build: ## 🛠️  Compila o projeto usando o preset
 	PKG_CONFIG_PATH="/usr/lib/x86_64-linux-gnu/pkgconfig" \
-		cmake --build build
+		cmake --build --preset conan-release
 
 run: ## 🚀 Executa a aplicação
-	$(MAKE) -C build run
+	ls build/build/Release/
+
+connect_password:
+	build/build/Release/connect_password
+
+connect_sshconfig:
+	build/build/Release/connect_sshconfig
 
 clean: ## 🧹 Limpa os arquivos de build
 	rm -rf build
